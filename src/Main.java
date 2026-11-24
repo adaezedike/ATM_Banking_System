@@ -6,6 +6,7 @@ public class Main {
 
     public static void main(String[] args) {
         BankAccount account = new BankAccount(1000);
+        BankAccount recipientAccount = new BankAccount(500);
         TransactionHistory history = new TransactionHistory();
         Scanner scanner = new Scanner(System.in);
 
@@ -13,7 +14,7 @@ public class Main {
             displayMenu();
             int option = scanner.nextInt();
 
-            if (option == 5) {
+            if (option == 6) {
                 System.out.println("Thank you for choosing AA Bank");
                 break;
             }
@@ -34,9 +35,11 @@ public class Main {
                 case 4:
                     showTransactionHistory(account, history);
                     break;
-
+                case 5:
+                   transfer(account, recipientAccount, scanner, history);
+                    break;
                 default:
-                    System.out.println("Invalid option. Choose 1-5.");
+                    System.out.println("Invalid option. Choose 1-6.");
             }
         }
 
@@ -62,6 +65,17 @@ public class Main {
             System.out.println("Your available balance is £" + account.getBalance());
         }
     }
+public static void transfer(BankAccount sender, BankAccount receiver, Scanner scanner, TransactionHistory history) {
+        System.out.println("How much do you want to transfer?");
+        double amount = scanner.nextDouble();
+
+        if (TransferService.transfer(sender, receiver, amount)) {
+            history.addTransaction("Transfer: -£" + amount);
+            System.out.println("Transfer successful.");
+            System.out.println("Your available balance is £" + sender.getBalance());
+            System.out.println("Recipient's balance is £" + receiver.getBalance());
+        }
+    }
 
     public static void checkBalance(BankAccount account) {
         System.out.println("Your balance is £" + account.getBalance());
@@ -82,7 +96,8 @@ public class Main {
         System.out.println("2. Deposit");
         System.out.println("3. Check Balance");
         System.out.println("4. Transaction History");
-        System.out.println("5. Exit");
+        System.out.println("5. Transfer");
+        System.out.println("6. Exit");
         System.out.print("Choose an option: ");
     }
 }
