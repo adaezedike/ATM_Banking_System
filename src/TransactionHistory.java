@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-class TransactionHistory {
+public class TransactionHistory {
     private ArrayList<String> transactions = new ArrayList<>();
 
     public void addTransaction(String transaction) {

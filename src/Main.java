@@ -14,7 +14,7 @@ public class Main {
             displayMenu();
             int option = scanner.nextInt();
 
-            if (option == 6) {
+            if (option == 7) {
                 System.out.println("Thank you for choosing AA Bank");
                 break;
             }
@@ -38,12 +38,15 @@ public class Main {
                 case 5:
                    transfer(account, recipientAccount, scanner, history);
                     break;
+
+                case 6:
+                    displayAccountDetails(account);
+                    break;
                 default:
-                    System.out.println("Invalid option. Choose 1-6.");
+                    System.out.println("Invalid option. Please choose 1-7.");
             }
         }
-
-        scanner.close();
+    scanner.close();
     }
 
     public static void withdraw(BankAccount account, Scanner scanner, TransactionHistory history) {
@@ -80,7 +83,11 @@ public static void transfer(BankAccount sender, BankAccount receiver, Scanner sc
     public static void checkBalance(BankAccount account) {
         System.out.println("Your balance is £" + account.getBalance());
     }
-
+    public static void displayAccountDetails(BankAccount account) {
+        System.out.println("\n===== Account Details =====");
+        System.out.println("Account Number: " + account.getAccountNumber());
+        System.out.println("Current Balance: £" + account.getBalance());
+    }
     public static void showTransactionHistory(BankAccount account, TransactionHistory history) {
         System.out.println("\n===== Transaction History =====");
 
@@ -97,7 +104,9 @@ public static void transfer(BankAccount sender, BankAccount receiver, Scanner sc
         System.out.println("3. Check Balance");
         System.out.println("4. Transaction History");
         System.out.println("5. Transfer");
-        System.out.println("6. Exit");
+        System.out.println("6. Account Details");
+        System.out.println("7. Exit");
+
         System.out.print("Choose an option: ");
     }
 }

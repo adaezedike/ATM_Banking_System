@@ -1,8 +1,12 @@
 
 public class BankAccount {
     private double balance;
+    private static int nextAccountNumber = 10001;
+    private int accountNumber;
 
     public BankAccount(double balance) {
+        this.accountNumber = nextAccountNumber++;
+
         if (balance < 0) {
             System.out.println("Initial balance cannot be negative.");
             this.balance = 0;
@@ -13,6 +17,9 @@ public class BankAccount {
 
     public double getBalance() {
         return balance;
+    }
+    public int getAccountNumber() {
+        return accountNumber;
     }
 
     public boolean deposit(double amount) {
